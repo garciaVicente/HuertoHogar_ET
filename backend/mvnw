@@ -1,0 +1,36 @@
+#!/usr/bin/env sh
+# Script-only Maven Wrapper for HuertoHogar. Requires a JDK, curl or wget, and unzip or tar.
+set -eu
+BASE_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+PROPERTIES="$BASE_DIR/.mvn/wrapper/maven-wrapper.properties"
+[ -f "$PROPERTIES" ] || { echo "No se encontró $PROPERTIES" >&2; exit 1; }
+DISTRIBUTION_URL=$(sed -n 's/^distributionUrl=//p' "$PROPERTIES" | tr -d '\r')
+[ -n "$DISTRIBUTION_URL" ] || { echo "No se encontró distributionUrl en maven-wrapper.properties" >&2; exit 1; }
+ARCHIVE=${DISTRIBUTION_URL##*/}
+DIST_DIR=${ARCHIVE%-bin.zip}
+case "$ARCHIVE" in *-bin.zip) ;; *) echo "La distribución de Maven debe ser un archivo *-bin.zip: $ARCHIVE" >&2; exit 1 ;; esac
+MAVEN_USER_HOME=${MAVEN_USER_HOME:-"${HOME:?HOME no está definido}/.m2"}
+MAVEN_HOME="$MAVEN_USER_HOME/wrapper/dists/$DIST_DIR"
+MVN="$MAVEN_HOME/bin/mvn"
+if [ ! -x "$MVN" ]; then
+  mkdir -p "$MAVEN_USER_HOME/wrapper/dists"
+  TMP_DIR=$(mktemp -d)
+  trap 'rm -rf "$TMP_DIR"' EXIT HUP INT TERM
+  echo "Descargando Apache Maven desde $DISTRIBUTION_URL"
+  if command -v curl >/dev/null 2>&1; then
+    curl -fL "$DISTRIBUTION_URL" -o "$TMP_DIR/maven.zip"
+  elif command -v wget >/dev/null 2>&1; then
+    wget -q "$DISTRIBUTION_URL" -O "$TMP_DIR/maven.zip"
+  else
+    echo "Instala curl o wget para descargar Maven." >&2; exit 1
+  fi
+  if command -v unzip >/dev/null 2>&1; then
+    unzip -q "$TMP_DIR/maven.zip" -d "$TMP_DIR"
+  else
+    echo "Instala unzip para extraer la distribución ZIP de Maven." >&2; exit 1
+  fi
+  [ -x "$TMP_DIR/$DIST_DIR/bin/mvn" ] || { echo "La distribución descargada no contiene $DIST_DIR/bin/mvn" >&2; exit 1; }
+  rm -rf "$MAVEN_HOME"
+  mv "$TMP_DIR/$DIST_DIR" "$MAVEN_HOME"
+fi
+exec "$MVN" -f "$BASE_DIR/pom.xml" "$@"

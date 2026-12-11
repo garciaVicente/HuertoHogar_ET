@@ -1,0 +1,39 @@
+HUERTOHOGAR - EVALUACION FINAL TRANSVERSAL
+Version 4.0 - 10/12/2026
+
+ESTRUCTURA
+- frontend/: React 18, Vite, React Router, Bootstrap 5, pruebas Jasmine/Karma.
+- backend/: Spring Boot 3.4.4, Java 21, MySQL 8, Spring Security, JWT, JDBC y Swagger/OpenAPI.
+- docs/: ERS, manual, cobertura de testing, documentacion de APIs e integracion.
+- backend incluye Maven Wrapper 3.3.4 (mvnw, mvnw.cmd y .mvn/wrapper/maven-wrapper.properties).
+
+FUNCIONALIDADES Y REQUISITOS CUBIERTOS
+- Navegacion de tienda, catalogo, detalle, categorias, ofertas, carrito, checkout y resumen de compra.
+- Panel ADMIN con gestion CRUD de productos, categorias, usuarios y ordenes.
+- VENDEDOR consulta productos y ordenes sin permisos de edicion.
+- CLIENTE navega, mantiene carrito y realiza checkout.
+- API REST versionada con endpoints documentados en Swagger.
+- Persistencia MySQL con cinco tablas: usuario, categoria, producto, boleta y detalle_boleta.
+- JWT, contraseñas BCrypt, autorizacion por roles y renovacion de JWT mientras el token siga vigente.
+- Inventario validado en servidor con transaccion y bloqueo de fila; maximo 20 unidades por producto y stock real.
+- Datos iniciales de demostracion: categorias, productos, cuenta ADMIN y cuenta VENDEDOR.
+- Formularios con validacion en frontend y backend: RUN modulo 11, dominios de correo, longitudes, campos obligatorios, precio, stock, categorias, codigo de producto y direccion.
+- Region y comuna dependientes usando el archivo de datos de zonas incluido.
+- Producto admite codigo, nombre alfanumerico, precio decimal no negativo, stock entero y umbral de stock critico.
+- IVA chileno del 19% incluido en los precios: carrito, checkout, detalle de orden y backend desglosan neto, IVA y total sin volver a sumar el impuesto.
+
+IVA INCLUIDO
+Ejemplo de control: precio final $2.000 -> neto $1.681 + IVA $319 = total $2.000.
+La aplicacion calcula neto = redondear(total / 1,19) e IVA = total - neto, al peso mas cercano.
+
+PRUEBAS INCLUIDAS
+- Frontend: 45 casos Jasmine/Karma en 11 archivos/suites, cubriendo renderizado, props, eventos, catalogo, carrito, persistencia, validaciones, stock e IVA.
+- Backend: 4 pruebas JUnit de Bean Validation, RUN, precio/stock/codigo y limite de unidades.
+- Se ejecutaron comprobaciones estaticas: sintaxis JS/JSX, imports relativos, estructura XML del POM, JSON y referencias internas de Java.
+- Se ejecutaron pruebas directas de funciones JavaScript para validaciones, stock, descuento e IVA.
+
+LIMITACIONES DE VERIFICACION
+- No se pudo completar npm install ni descargar dependencias Maven en el entorno de preparacion. Por lo tanto, no se declaran como aprobados npm test, npm run build, mvnw test ni la integracion real con MySQL.
+- Ejecutar en el PC de entrega los comandos descritos en README.md y guardar las salidas de pruebas.
+- El Manual de Usuario y APIs e Integracion contienen espacios claramente marcados como CAPTURA REAL PENDIENTE. Sustituirlos por pantallazos reales del sistema funcionando antes de entregar; no son capturas de ejecucion.
+- Las cuentas y claves de demostracion son solo para desarrollo academico local. Cambiarlas antes de cualquier despliegue publico.
